@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>jsen tv — الاشتراك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --card: #141414;
+      --card-2: #1c1c1c;
+      --border: #2a2a2a;
+      --red: #e50914;
+      --red-hover: #ff1e29;
+      --text: #ffffff;
+      --muted: #a0a0a0;
+      --green: #16a34a;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', system-ui, sans-serif; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px 48px;
+    }
+    .wrap { width: 100%; max-width: 520px; }
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 8px 0 6px;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    .brand span { color: var(--red); }
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .feat {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .feat b { color: var(--red); }
+    h2 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 18px;
+      background: var(--red);
+      border-radius: 4px;
+    }
+    .plans {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .plan {
+      background: var(--card-2);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+      position: relative;
+    }
+    .plan:hover { border-color: #444; }
+    .plan.active {
+      border-color: var(--red);
+      background: rgba(229, 9, 20, 0.08);
+    }
+    .plan .badge {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--red);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 10px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .plan .name { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .plan .price { font-size: 24px; font-weight: 800; color: var(--red); }
+    .plan .unit { font-size: 12px; color: var(--muted); }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      color: #d4d4d4;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .field input {
+      width: 100%;
+      background: #0d0d0d;
+      border: 1px solid var(--border);
+      color: #fff;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 15px;
+      outline: none;
+      transition: 0.2s;
+    }
+    .field input:focus { border-color: var(--red); }
+    .methods { display: grid; gap: 10px; }
+    .method {
+      background: var(--card-2);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .method.active {
+      border-color: var(--red);
+      background: rgba(229, 9, 20, 0.08);
+    }
+    .method-title { font-weight: 700; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+    .method-desc {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #d4d4d4;
+      line-height: 1.7;
+      white-space: pre-line;
+      background: #0f0f0f;
+      border-radius: 10px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      display: none;
+    }
+    .method.active .method-desc { display: block; }
+    .btn {
+      width: 100%;
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--red-hover); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-wa { background: #16a34a; margin-top: 12px; }
+    .btn-wa:hover { background: #15803d; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: #fff;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    .error {
+      background: rgba(229, 9, 20, 0.14);
+      border: 1px solid var(--red);
+      color: #fecaca;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      display: none;
+    }
+    .success-box { text-align: center; padding: 12px 4px; }
+    .success-icon {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: rgba(22, 163, 74, 0.16);
+      border: 2px solid var(--green);
+      color: #4ade80;
+      font-size: 32px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 14px;
+    }
+    .order-id {
+      display: inline-block;
+      background: #0d0d0d;
+      border: 1px dashed var(--border);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 14px;
+      color: #fbbf24;
+      margin: 10px 0;
+    }
+    .muted { color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .loading { text-align: center; color: var(--muted); padding: 28px; }
+    .footer { text-align: center; color: #666; font-size: 12px; margin-top: 18px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">jsen <span>tv</span></div>
+    <p class="subtitle">اشتراك واحد يفتح جميع الشبكات المدفوعة وجودة HD</p>
+
+    <div id="loadingBox" class="card loading">جاري تحميل الباقات وطرق الدفع...</div>
+
+    <div id="mainContent" class="hidden">
+      <div class="card">
+        <h2>شنو كيشمل الاشتراك؟</h2>
+        <div class="features">
+          <div class="feat"><b>✓</b> الشبكات المدفوعة (beIN, DAZN...)</div>
+          <div class="feat"><b>✓</b> جودة HD في جميع القنوات</div>
+          <div class="feat"><b>✓</b> حتى 6 سيرفرات لكل قناة</div>
+          <div class="feat"><b>✓</b> مفتاح دائم لجهاز واحد</div>
+        </div>
+      </div>
+
+      <form id="subForm" class="card">
+        <h2>اختار الباقة</h2>
+        <div class="plans" id="plansContainer"></div>
+
+        <h2 style="margin-top:20px;">معلوماتك</h2>
+        <div class="field">
+          <label>الاسم الكامل</label>
+          <input type="text" id="fullName" placeholder="مثال: جواد الصنهاجي" required />
+        </div>
+        <div class="field">
+          <label>رقم الهاتف (واتساب)</label>
+          <input type="tel" id="phone" placeholder="مثال: 0612345678" required />
+        </div>
+
+        <h2 style="margin-top:20px;">طريقة الدفع</h2>
+        <div class="methods" id="methodsContainer"></div>
+
+        <div id="formError" class="error" style="margin-top:14px;"></div>
+
+        <button type="submit" id="submitBtn" class="btn" style="margin-top:18px;">
+          إرسال طلب الاشتراك
+        </button>
+      </form>
+    </div>
+
+    <div id="successBox" class="card success-box hidden">
+      <div class="success-icon">✓</div>
+      <h2 style="justify-content:center;">تم استلام طلبك بنجاح!</h2>
+      <p class="muted">المرجو انتظار رد التفعيل عبر واتساب بيزنس.<br/>رقم الطلب ديالك هو:</p>
+      <div class="order-id" id="orderRef"></div>
+      <p class="muted" id="orderSummary"></p>
+      <a id="waLink" href="#" target="_blank" class="btn btn-wa">إرسال الطلب عبر واتساب بيزنس</a>
+      <button type="button" class="btn btn-outline" onclick="location.reload()">إرسال طلب جديد</button>
+    </div>
+
+    <div class="footer">© jsen tv — دعم عبر واتساب بيزنس</div>
+  </div>
+
+  <!-- Firebase Compat SDKs (CDN - No build tools needed) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCyY4MjrlyiPIgwGd4f2gc9chPJN3dV9ts",
+      authDomain: "jsen-tv.firebaseapp.com",
+      projectId: "jsen-tv",
+      storageBucket: "jsen-tv.firebasestorage.app",
+      messagingSenderId: "385958967006",
+      appId: "1:385958967006:web:2f8e5b87158ffdb608b44f"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    const DEFAULT_SETTINGS = {
+      currency: "DH",
+      monthlyPrice: 50,
+      yearlyPrice: 400,
+      whatsapp: "212600000000",
+      paymentMethods: [
+        {
+          id: "cashplus",
+          name: "كاش بليس (Cash Plus)",
+          enabled: true,
+          instructions: "أرسل المبلغ عبر كاش بليس وأرسل صورة الوصل عبر واتساب بيزنس لتفعيل المفتاح فوراً."
+        },
+        {
+          id: "wu",
+          name: "ويسترن يونيون (Western Union)",
+          enabled: true,
+          instructions: "أرسل المبلغ عبر ويسترن يونيون وأرسل رقم الحوالة (MTCN) واسم المرسل في واتساب بيزنس."
+        }
+      ]
+    };
+
+    let settings = DEFAULT_SETTINGS;
+    let selectedPlan = "monthly";
+    let selectedMethodId = "";
+
+    function renderPlans() {
+      const c = document.getElementById("plansContainer");
+      c.innerHTML = `
+        <div class="plan ${selectedPlan === 'monthly' ? 'active' : ''}" data-plan="monthly">
+          <div class="name">الباقة الشهرية</div>
+          <div class="price">${settings.monthlyPrice} <small style="font-size:14px">${settings.currency}</small></div>
+          <div class="unit">30 يوم — جميع القنوات و HD</div>
+        </div>
+        <div class="plan ${selectedPlan === 'yearly' ? 'active' : ''}" data-plan="yearly">
+          <span class="badge">الأكثر توفيراً</span>
+          <div class="name">الباقة السنوية</div>
+          <div class="price">${settings.yearlyPrice} <small style="font-size:14px">${settings.currency}</small></div>
+          <div class="unit">365 يوم — جميع القنوات و HD</div>
+        </div>
+      `;
+      c.querySelectorAll(".plan").forEach(el => {
+        el.onclick = () => { selectedPlan = el.dataset.plan; renderPlans(); };
+      });
+    }
+
+    function renderMethods() {
+      const c = document.getElementById("methodsContainer");
+      const activeMethods = (settings.paymentMethods || []).filter(m => m.enabled !== false);
+      if (!activeMethods.length) {
+        c.innerHTML = `<div class="muted">لا توجد طرق دفع مفعلة حالياً. تواصل معنا عبر واتساب.</div>`;
+        return;
+      }
+      if (!selectedMethodId || !activeMethods.some(m => m.id === selectedMethodId)) {
+        selectedMethodId = activeMethods[0].id;
+      }
+      c.innerHTML = activeMethods.map(m => `
+        <div class="method ${selectedMethodId === m.id ? 'active' : ''}" data-id="${m.id}">
+          <div class="method-title">
+            <span>${m.name}</span>
+            <span style="color:${selectedMethodId === m.id ? '#e50914' : '#666'}">${selectedMethodId === m.id ? '●' : '○'}</span>
+          </div>
+          <div class="method-desc">${m.instructions || ''}</div>
+        </div>
+      `).join("");
+      c.querySelectorAll(".method").forEach(el => {
+        el.onclick = () => { selectedMethodId = el.dataset.id; renderMethods(); };
+      });
+    }
+
+    async function loadSettings() {
+      try {
+        const snap = await db.collection("public_data").doc("settings").get();
+        if (snap.exists) {
+          settings = { ...DEFAULT_SETTINGS, ...snap.data() };
+        }
+      } catch (e) {
+        console.warn("Using default settings:", e);
+      }
+      renderPlans();
+      renderMethods();
+      document.getElementById("loadingBox").classList.add("hidden");
+      document.getElementById("mainContent").classList.remove("hidden");
+    }
+
+    document.getElementById("subForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("formError");
+      const btn = document.getElementById("submitBtn");
+      errEl.style.display = "none";
+
+      const fullName = document.getElementById("fullName").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const methodObj = (settings.paymentMethods || []).find(m => m.id === selectedMethodId);
+
+      if (!fullName || !phone) {
+        errEl.textContent = "المرجو إدخال الاسم الكامل ورقم الهاتف.";
+        errEl.style.display = "block";
+        return;
+      }
+      if (!methodObj) {
+        errEl.textContent = "المرجو اختيار طريقة الدفع.";
+        errEl.style.display = "block";
+        return;
+      }
+
+      const planLabel = selectedPlan === "yearly" ? "سنوية (365 يوم)" : "شهرية (30 يوم)";
+      const price = selectedPlan === "yearly" ? settings.yearlyPrice : settings.monthlyPrice;
+      const days = selectedPlan === "yearly" ? 365 : 30;
+
+      btn.disabled = true;
+      btn.textContent = "جاري إرسال الطلب...";
+
+      try {
+        const docRef = await db.collection("orders").add({
+          fullName,
+          phone,
+          plan: selectedPlan,
+          planLabel,
+          days,
+          price,
+          currency: settings.currency,
+          paymentMethodId: methodObj.id,
+          paymentMethodName: methodObj.name,
+          status: "pending",
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+
+        const shortId = docRef.id.slice(0, 8).toUpperCase();
+        const msg = [
+          "السلام عليكم، أريد تفعيل اشتراك jsen tv:",
+          `• رقم الطلب: ${shortId}`,
+          `• الاسم: ${fullName}`,
+          `• الهاتف: ${phone}`,
+          `• الباقة: ${planLabel} — ${price} ${settings.currency}`,
+          `• طريقة الدفع: ${methodObj.name}`
+        ].join("\n");
+
+        const cleanWa = String(settings.whatsapp || "").replace(/\D/g, "");
+        document.getElementById("orderRef").textContent = shortId;
+        document.getElementById("orderSummary").textContent = `${planLabel} • ${price} ${settings.currency} • ${methodObj.name}`;
+        document.getElementById("waLink").href = `https://wa.me/${cleanWa}?text=${encodeURIComponent(msg)}`;
+        document.getElementById("mainContent").classList.add("hidden");
+        document.getElementById("successBox").classList.remove("hidden");
+      } catch (err) {
+        console.error(err);
+        errEl.textContent = "وقع مشكل أثناء الإرسال، تأكد من الاتصال بالأنترنت وجرب مرة أخرى.";
+        errEl.style.display = "block";
+        btn.disabled = false;
+        btn.textContent = "إرسال طلب الاشتراك";
+      }
+    });
+
+    loadSettings();
+  </script>
+</body>
+</html>
