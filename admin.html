@@ -1049,9 +1049,20 @@
     ];
 
     function guessFlagUrl(groupName) {
-      const g = (groupName || "").toLowerCase().trim();
+      const raw = (groupName || "").trim();
+      // 1) Leading 2-letter ISO country code like "GR Greece", "CR Costa Rica", "MA Morocco"
+      const isoMatch = raw.match(/^([A-Za-z]{2})[\s\-|:]+/);
+      if (isoMatch) {
+        const code = isoMatch[1].toLowerCase();
+        return `https://flagcdn.com/w160/${code}.png`;
+      }
+      // 2) Exact or word-boundary match for Arabic/English names
+      const g = raw.toLowerCase();
       for (const entry of COUNTRY_FLAG_MAP) {
-        if (entry.keys.some(k => g === k || g.includes(k))) {
+        if (entry.keys.some(k => {
+          if (k.length <= 2) return g === k;
+          return g === k || g.includes(k);
+        })) {
           return `https://flagcdn.com/w160/${entry.code}.png`;
         }
       }
@@ -1076,7 +1087,7 @@
         next.push({
           id: ex?.id || ("grp_" + Math.random().toString(36).slice(2, 8)),
           name,
-          icon: (ex && ex.icon) ? ex.icon : (autoIcon || guessFlagUrl(name)),
+          icon: autoFillFlags ? (autoIcon || ex?.icon || "") : ((ex && ex.icon) ? ex.icon : guessFlagUrl(name)),
           tier: ex?.tier || tiers.get(name) || "free",
           count
         });
@@ -1109,6 +1120,7 @@
             </div>
           </div>
           <div class="btn-row">
+            <button class="btn btn-sm btn-blue" onclick="openGroupChannels('${g.name.replace(/'/g, "\\'")}')">عرض القنوات (${g.count || 0})</button>
             <button class="btn btn-sm ${g.tier === 'paid' ? 'btn-green' : 'btn-warn'}" onclick="toggleGroupTier('${g.id}')">
               ${g.tier === 'paid' ? 'تحويل لمجانية' : 'قفل كمدفوعة 🔒'}
             </button>
@@ -1139,6 +1151,16 @@
       renderGroups();
       renderChannels();
       toast(`المجموعة "${g.name}" أصبحت ${newTier === 'paid' ? 'مدفوعة 🔒' : 'مجانية'} — اضغط حفظ الكتالوج`);
+    }
+
+    function openGroupChannels(groupName) {
+      const searchEl = document.getElementById("chSearch");
+      const filterEl = document.getElementById("chFilterTier");
+      if (filterEl) filterEl.value = "all";
+      if (searchEl) searchEl.value = groupName;
+      renderChannels();
+      document.getElementById("channelsList")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      toast(`تم عرض قنوات "${groupName}" — اضغط تعديل لإضافة السيرفرات`);
     }
 
     function exportCatalogJSON() {
